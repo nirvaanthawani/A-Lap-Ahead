@@ -1,6 +1,15 @@
-# A Lap Ahead
+<p align="center"><img src="static/images/logo.png" alt="A Lap Ahead logo" width="380"></p>
 
-**A simple, social Formula 1 prediction game.** Predict each race weekend, score points when the results come in, and compete with friends in leagues.
+<p align="center"><strong>A simple, social Formula 1 prediction game.</strong><br>Predict each race weekend, score points when the results come in, and compete with friends in leagues.</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/Django-5.2-092E20?logo=django&logoColor=white" alt="Django">
+  <img src="https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white" alt="SQLite">
+  <img src="https://img.shields.io/badge/APScheduler-background%20jobs-555">
+</p>
+
+<p align="center"><img src="docs/home-design.jpg" alt="A Lap Ahead home page" width="900"></p>
 
 Built with Python and Django, from user interviews to a working web app (09/2025 to 02/2026).
 
@@ -25,6 +34,19 @@ Before writing any code I:
 - **Telemetry and schedule:** race-by-race position charts and the full season calendar.
 - **News feed** on the home page and **email reminders** on the Thursday before each race weekend.
 - **Accounts** with sign-up, login, password reset by email, and sessions that keep you signed in.
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/predictions.jpg" alt="Making predictions"><br><sub><b>Making predictions:</b> top 15, Driver of the Day, fastest lap and pit stop time.</sub></td>
+    <td width="50%"><img src="docs/results.jpg" alt="Results and points"><br><sub><b>Results:</b> your picks next to the real qualifying and race results, with points for each.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/schedule.jpg" alt="Season schedule"><br><sub><b>Season schedule:</b> every race, with results and predictions for completed rounds.</sub></td>
+    <td width="50%"><img src="docs/league-page.png" alt="Private league"><br><sub><b>Private league:</b> leaderboard, race-by-race history, chat and the admin panel.</sub></td>
+  </tr>
+</table>
 
 ## Scoring
 
