@@ -1,4 +1,9 @@
-<p align="center"><img src="static/images/logo.png" alt="A Lap Ahead logo" width="380"></p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.png">
+    <img src="static/images/logo.png" alt="A Lap Ahead logo" width="380">
+  </picture>
+</p>
 
 <p align="center"><strong>A simple, social Formula 1 prediction game.</strong><br>Predict each race weekend, score points when the results come in, and compete with friends in leagues.</p>
 
