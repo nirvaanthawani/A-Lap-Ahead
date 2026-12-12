@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Log in - A Lap Ahead{% endblock %}
+
+{% block content %}
+<div class='centrebox'>
+  <h2>Log in</h2>
+<a href="{% url 'register' %}">Register Instead?</a>
+
+<form method="post">
+  {% csrf_token %}
+
+  {% if form.non_field_errors %}
+    <div style="color: red;">
+      {% for error in form.non_field_errors %}
+        <p>{{ error }}</p>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% for field in form %}
+    <div style="margin-bottom: 10px;">
+      {{ field.label_tag }}
+      {{ field }}
+      {% if field.errors %}
+        <div style="color: red;">
+          {% for error in field.errors %}
+            <p>{{ error }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  {% endfor %}
+  <a href="{% url 'password_reset' %}">Forgot your password?</a><br><br>
+
+  <input type="hidden" name="next" value="{{ next }}">
+  <button type="submit">Login</button>
+</form>
+</div>
+{% endblock %}

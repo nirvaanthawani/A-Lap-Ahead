@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block title %}Make Predictions - {{ race.grand_prix.name }}{% endblock %}
+
+{% block content %}
+<h2>Make Predictions for {{ race.grand_prix.name }} (Round {{ race.round }})</h2>
+{% if beforequali%}
+  <h3> These predictions are made before Qualifying. You will get a 2x multiplier for all non Qualifying Points </h3>
+{% else %}
+  <h3> These predictions are made after Qualifying </h3>
+{%endif%}
+  
+<div class="container text-center">
+  <div class="row row-cols-1 row-cols-md-2">
+    <div class="col ">
+      <form method="post">
+  {% csrf_token %}
+
+
+  <h3>Top 15 Finishers</h3>
+  {% for pos in finisher_positions %}
+    <label for="position_{{ pos }}" style="display: inline-block; width: 80px;">Position {{ pos }}</label>
+    <select  class="form-select" name="position_{{ pos }}" id="position_{{ pos }}" style="width: 60%; display: inline-block; margin-bottom: 0.3rem;">
+      <option value="" disabled selected>Select Driver</option>
+      {% for driver in drivers %}
+        <option value="{{ driver.id }}">{{ driver.name }}</option>
+      {% endfor %}
+    </select>
+    <br>
+  {% endfor %}
+    </div>
+    <div class="col">
+        {% if beforequali%}
+  <h3>Top 5 Qualifying Positions</h3>
+  {% for pos in quali_positions %}
+    <label for="quali_position_{{ pos }}" style="display: inline-block; width: 10rem;">Qualifying Position {{ pos }}</label>
+    <select name="quali_position_{{ pos }}" id="quali_position_{{ pos }}" class="form-select" style="width: 60%; display: inline-block; margin-bottom: 0.3rem;">
+      <option value="" disabled selected>Select Driver</option>
+      {% for driver in drivers %}
+        <option value="{{ driver.id }}">{{ driver.name }}</option>
+      {% endfor %}
+    </select>
+    <br>
+  {% endfor %}
+  {%endif%}
+
+
+  <h3>Driver of the Day</h3>
+  <select name="driver_of_the_day" id="driver_of_the_day" class="form-select" style="width: 60%; display: inline-block; margin-bottom: 0.3rem;">
+    <option value="" disabled selected>Select Driver</option>
+    {% for driver in drivers %}
+      <option value="{{ driver.id }}">{{ driver.name }}</option>
+    {% endfor %}
+  </select>
+
+  <h3>Fastest Lap Driver</h3>
+  <select name="fastest_lap" id="fastest_lap" class="form-select" style="width: 60%; display: inline-block; margin-bottom: 0.3rem;">
+    <option value="" disabled selected>Select Driver</option>
+    {% for driver in drivers %}
+      <option value="{{ driver.id }}">{{ driver.name }}</option>
+    {% endfor %}
+  </select>
+  <br>
+  <br>
+  <h3>Fastest Pit Stop Time (seconds)</h3>
+  <input type="number" step="0.0001" name="fastest_pit_stop_time" placeholder="e.g. 24.456" class="form-control" pattern="^\d{2}\.\d{3}$">
+
+  <br>
+  <button type="submit">Submit Predictions</button>
+</form>
+    </div>
+  </div>
+</div>
+
+
+
+
+{% endblock %}

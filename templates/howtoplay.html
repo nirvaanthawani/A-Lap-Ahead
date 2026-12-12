@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+{% block title %}How to Play - A Lap Ahead{% endblock %}
+
+{% block content %}
+
+<div class="container">
+  <h2>How to Play – A Lap Ahead</h2>
+  <p>Welcome to A Lap Ahead, the ultimate F1 prediction game! Follow this guide to learn how to submit predictions, earn points, compete in leagues, and collect legendary drivers.</p>
+
+  <h4>1. Submitting Predictions</h4>
+  <ul>
+    <li>Go to the Schedule page.</li>
+    <li>Select the race you want to make predictions for.</li>
+    <li>Ensure the race has not yet occurred.</li>
+    <li>Click <strong>Submit Prediction</strong> to make your choices.</li>
+  </ul>
+
+  <h5>Prediction Categories</h5>
+  <ul>
+    <li><strong>Race Results</strong> – Predict the top 15 finishers.</li>
+    <li><strong>Driver of the Day</strong> – Choose who fans will vote for.</li>
+    <li><strong>Fastest Lap</strong> – Pick the driver with the fastest lap.</li>
+    <li><strong>Fastest Pit Stop</strong> – Guess the fastest pit stop time (precision matters!).</li>
+    <li><strong>Qualifying Results</strong> – Predict the top 5 finishers for qualifying.</li>
+  </ul>
+
+  <h4>2. Scoring System</h4>
+  <h5>Race Finishing Order</h5>
+  <ul>
+    <li>2 points – Correct position.</li>
+    <li>1 point – One position off.</li>
+  </ul>
+
+  <h5>Driver of the Day</h5>
+  <ul>
+    <li>4 points – Correct guess.</li>
+  </ul>
+
+  <h5>Fastest Lap</h5>
+  <ul>
+    <li>5 points – Correct guess.</li>
+  </ul>
+
+  <h5>Fastest Pit Stop</h5>
+  <ul>
+    <li>1 point – Correct to 2 significant figures.</li>
+    <li>2 points – Correct to 3 significant figures.</li>
+    <li>4 points – Correct to 4 significant figures.</li>
+    <li>8 points – Correct to 5 significant figures.</li>
+  </ul>
+
+  <h5>Bonus Multiplier</h5>
+  <p>2× multiplier for all predictions if submitted before qualifying.</p>
+
+  <h5>Qualifying Predictions</h5>
+  <p>1 point for each correct guess in the top 5.</p>
+
+  <h4>3. Leagues</h4>
+  <p>You are automatically entered into:</p>
+  <ul>
+    <li><strong>Global League</strong> – Compete with players worldwide.</li>
+    <li><strong>National League</strong> – Compete with players from your country.</li>
+    <li><strong>Team League</strong> – Compete with fans of your favorite team.</li>
+  </ul>
+  <p>You can also:</p>
+  <ul>
+    <li>Create private leagues for friends.</li>
+    <li>Join existing leagues to expand the challenge.</li>
+  </ul>
+
+  <h5>Leaderboard Features</h5>
+  <ul>
+    <li>Weekly updates based on your points.</li>
+    <li>View past races and predictions of all league members.</li>
+  </ul>
+
+  <h4>4. My Drivers</h4>
+  <ul>
+    <li>Earn 1 Pitcoin for every point scored.</li>
+    <li>Spend 50 Pitcoins to buy a driver pack.</li>
+    <li>Unlock past and present drivers who have scored 20+ career points.</li>
+    <li>Aim to collect all 150 drivers and show off your collection!</li>
+  </ul>
+
+  <h4>5. Tips for Success</h4>
+  <ul>
+    <li>Submit predictions early to earn the 2× bonus.</li>
+    <li>Track driver performance using the Stats section to improve accuracy.</li>
+    <li>Join multiple leagues for more competition and fun.</li>
+    <li>Build your driver collection by scoring consistently and opening more packs.</li>
+  </ul>
+</div>
+
+{% endblock %}

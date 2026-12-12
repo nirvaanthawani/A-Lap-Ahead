@@ -1,0 +1,209 @@
+
+/* Below I have a lot of default CSS styles
+I willmake the website coherent so syles will remain similar
+In some cases I will have inline CSS where required */
+/* I will also be using Bootstrap's stylesheet thorughout my project */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #f0eded;
+  color: #333;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Outfit', sans-serif;
+  font-size: 16px;
+}
+
+nav {
+  background-color: #E10600;
+  padding: 0.7rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  text-align: center;
+}
+
+nav a {
+  color: #f0eded;
+  text-decoration: none;
+  font-weight: 700;
+  transition: color 0.3s ease;
+  font-size: 1.1rem;
+}
+
+nav a:hover {
+  color: #0AFFD2;
+}
+
+main {
+  font-family: 'Outfit', sans-serif;
+  padding: 2rem;
+
+}
+
+
+button {
+  background-color: #E10600;
+  color: white;
+  border: 3px solid #0AFFD2;
+  border-radius: 30px;
+  padding: 10px 15px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #c30000;
+}
+
+footer {
+  background-color: #13161C;
+  color: #bbb;
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.9rem;
+  margin-top: auto;
+}
+
+a {
+  text-decoration: none; 
+  color: inherit;        
+}
+
+
+/* The below are all for specifc cases where I could not use inline CSS */
+.centrebox{
+  flex: 1;
+  padding: 1.5rem;
+  max-width: 900px;
+  width: 90%;
+  margin: 2rem auto;
+  background: white;
+  box-shadow: 0 0 10px rgb(0 0 0 / 0.1);
+  border-radius: 8px;
+  font-family: 'Outfit', sans-serif;
+
+}
+
+.bignumber{
+  font-size: 8rem;
+}
+
+.customcard{
+  background-color: #13161C;
+  color:#f0eded;
+  border: 3px solid #0AFFD2;
+  border-radius: 20px;
+
+}
+
+.customcard2{
+  background-color: #ffffff;
+  color:#000000;
+  border: 3px solid #0AFFD2;
+  border-radius: 20px;
+
+}
+
+.leaguesdisplay {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;  
+  border-radius: 30px;
+  padding: 10px 15px;
+  font-size: 1rem;
+  cursor: pointer;
+  width: 300px;      
+  height: 3.5rem;        
+  margin-bottom: 10px;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  text-align: left;
+}
+
+.leaguesdetailsdisplay {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  border-radius: 30px;
+  padding: 10px 15px;
+  font-size: 1rem;
+  cursor: pointer;
+  width: 300px;       
+  height: 3.5rem;       
+  margin-bottom: 10px;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  text-align: left;
+}
+
+.leaguesdisplay img {
+  height: 100%;      
+  width: auto;         
+  margin-right: 0.5rem;
+  object-fit: contain; 
+}
+
+
+.leaguesdisplay:hover {
+  background-color: #13161C;
+  transform: scale(1.05);
+}
+
+
+/* The below was to ensure that my website performed on all different screen formats */
+@media (max-width: 767px) {
+    .phonecenter {
+        text-align: center !important;
+        margin: 0 auto;
+    }
+    .phonecenter label,
+    .phonecenter span {
+        display: inline-block;
+        text-align: center !important;
+    }
+}
+
+
+@media (max-width: 600px) {
+  .phone-prediction {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important; 
+    text-align: center !important;
+    max-width: 100% !important;    
+    margin: 0 auto !important;  
+  }
+  .phone-prediction > div {
+    min-width: auto !important;   
+    text-align: center !important;  
+    margin-bottom: 0.25rem;      
+  }
+}
+
+/* The important tags above ensure that these styles get added to the phone aspect ratio regardless of any other styles */
+
+@media (max-width: 768px) {
+  select {
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .username-responsive {
+    font-size: 12px;
+  }
+}
+
+
+@media (max-width: 576px) {
+  .email-responsive {
+    font-size: 90%;
+  }
+}

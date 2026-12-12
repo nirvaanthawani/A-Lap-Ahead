@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{%load static%}
+
+
+{% block title %}Home - A Lap Ahead{% endblock %}
+
+{% block content %}
+  <div class="container-fluid text-center">
+  <div class=" row row-cols-md-3">
+    <div class=" text-start">
+      {%if authenticated == True%}
+        <h1> Hello {{request.user.username}}, </h1>
+        <h1> Total Points: </h1>
+        <h1 class='bignumber text-center'> {{points}} </h1>
+      {%endif%}
+      <h1> Previous Race Results: </h1>
+      <div  style="text-align: center;">
+        <h4> {{lastrace.0.race.grand_prix.full_name}}</h4>
+      {% for i in lastrace %}
+        <button class= ' customcard leaguesdisplay' style='text-align: left; display: inline-block;'>
+          {{i.position_number}} &nbsp;
+          {{i.driver.name}} 
+        </button> 
+        <br>
+      {%endfor%}
+      </div>
+    </div>
+    <div class="">
+        <h1 class='text-start'> Upcoming Race: </h1>
+        <img src="{% static nextraceflag %}" alt="nextrace.grand_prix.full_name" style='height: 30%; padding-right: 0.5rem; padding-bottom:0.5rem'>
+        <h1> {{nextrace.grand_prix.full_name}} </h1> <br>
+
+        {% if nextrace.sprint_qualifying_format == "SPRINT_SHOOTOUT" %}
+        <h4> {{nextrace.free_practice_1_date}} </h4>
+        <h5> Practice 1 - {{nextrace.free_practice_1_time}} UTC </h5>
+        <h5> Sprint Shootout - {{nextrace.sprint_qualifying_time}} UTC </h5>
+        <h4> {{nextrace.sprint_race_date}} </h4>
+        <h5> Sprint - {{nextrace.sprint_race_time}} UTC </h5>
+        <h5> Qualifying - {{nextrace.qualifying_time}} UTC </h5>
+        <h4> {{nextrace.date}} </h4>
+        <h5> Race - {{nextrace.time}} UTC </h5>
+        {%else%}
+        <h4> {{nextrace.free_practice_1_date}} </h4>
+        <h5> Practice 1 - {{nextrace.free_practice_1_time}} UTC </h5>
+        <h5> Practice 2 - {{nextrace.free_practice_2_time}} UTC </h5>
+        <h4> {{nextrace.free_practice_3_date}} </h4>
+        <h5> Practice 3 - {{nextrace.free_practice_3_time}} UTC </h5>
+        <h5> Qualifying - {{nextrace.qualifying_time}} UTC </h5>
+        <h4> {{nextrace.date}} </h4>
+        <h5> Race - {{nextrace.time}} UTC </h5>
+        {%endif%}
+        <br>
+        <br>
+
+    </div>
+    <div class=" text-start"> 
+      <h2> News: </h2>
+      {% comment %} News feed using embedded RSS linked to motorsport.com {% endcomment %}
+        <iframe width="100%" height="650" class="rssdog" style='font-family: 'Outfit', sans-serif;' loading="lazy" src="https://www.rssdog.com/index.php?url=https%3A%2F%2Fwww.motorsport.com%2Frss%2Ff1%2Fnews%2F&mode=html&showonly=&maxitems=10&showdescs=1&desctrim=200&descmax=0&tabwidth=100%25&linktarget=_blank&bordercol=%230AFFD2&headbgcol=%23E10600&headtxtcol=%23F0EDED&titlebgcol=%2313161C&titletxtcol=%23F0EDED&itembgcol=%23F0EDED&itemtxtcol=%23000000&ctl=0"></iframe>
+    </div>
+  </div>
+</div>
+{% endblock %}

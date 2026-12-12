@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="container">
+    <h2>Your Predictions for {{ race.grand_prix.full_name }} ({{ race.year.year }})</h2>
+    {% if data %}
+        <a href="{% url 'make_prediction' race.year.year race.round %}"><button style='font-size: 1rem; padding:3px 8px;'>Change Predictions</button></a>
+      <h3>Race Predictions</h3>
+      <ol>
+      {% for i in data.race_positions %}
+        {% with j=i.0 %}
+          {% with driver=j.first %}
+            <label style="display: inline-block;">{{ i.1 }}. </label>
+            {{ driver.name }} <br>
+          {% endwith %}
+        {% endwith %}
+      {% endfor %}
+    </ol>
+
+      {% if data.before_qualifying %}
+        <h3>Qualifying Predictions</h3>
+        <ol>
+          {% for i in data.quali_positions %}
+            {% with j=i.0 %}
+              {% with driver=j.first %}
+                <label style="display: inline-block;">{{ i.1 }}. </label>
+                {{ driver.name }} <br>
+              {% endwith %}
+            {% endwith %}
+          {% endfor %}
+        </ol>
+      {% endif %}
+
+      <h3>Other Predictions</h3>
+      <ul>
+        <li>Fastest Lap Driver:
+          {% if data.other.fastestlap %}
+            {{ data.other.fastestlap.name }}
+          {% else %}
+            N/A
+          {% endif %}
+        </li>
+        <li>Driver of the Day:
+          {% if data.other.dotd %}
+            {{ data.other.dotd.name }}
+          {% else %}
+            N/A
+          {% endif %}
+        </li>
+        <li>Fastest Pit Stop Time:
+          {% if data.other.pitstop %}
+            {{ data.other.pitstop }} seconds
+          {% else %}
+            N/A
+          {% endif %}
+        </li>
+      </ul>
+
+    {% else %}
+      <p>No prediction submitted for this race.</p>
+      <a href="{% url 'make_prediction' race.year.year race.round %}"><button>Make Predictions</button></a>
+    {% endif %}
+  </div>
+{% endblock %}

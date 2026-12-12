@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}{{ league.name }} League{% endblock %}
+{% block content %}
+
+<h1 style='text-align: center; padding-below:3px'> {{league.name}} {{league.grand_prix.short_name}}</h1>
+<h6 style='text-align: center; padding-below:10px'> League Code: {{league.code}} &nbsp; League Password: {{league.password}}</h6>
+
+
+<div class="container text-center">
+  <div class="row">
+    <div class="col" style='text-align: left;'>
+        <h2> Leaderboard:  <p style='font-size:16px'>  Click Member to View Predicitons</p></h2>
+        <div style='max-height: 400px; overflow-y: auto; overflow-x: hidden; margin-bottom: 1rem;'>
+        {% for i in history %}
+        <a href="{% url 'otherspredictions' i.user.id race.id%}"><button class= ' customcard leaguesdetailsdisplay' style='text-align: left; width:100%'>
+            <div style='display: inline; margin: 0; width: 1rem'>{{i.rank}}</div>
+            <div style='display: inline; margin: 0; width:90%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;'>{{i.user.username}}</div>
+            {{i.points}} pts
+          </button></a>
+        {%endfor%}
+        </div>
+      </div>
+  </div>
+</div>
+<br>
+
+{% endblock %}

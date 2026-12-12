@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Drivers - A Lap Ahead{% endblock %}
+
+{% block content %}
+
+
+<div style="text-align: center;">
+    <h2> Open Pack </h2>
+    <h4> You currenlty have {{account.currency}} PitCoins </h4>
+    {% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}" role="alert">
+        {{ message }}
+        </div>
+    {% endfor %}
+    {% endif %}
+    <a href={% url 'open_pack'%}><img src="{% static 'images/pack.png' %}" alt="Pack" style="display: inline-block; height:30rem;"></a><br>
+    Click Above to Open Pack for 50 PitCoins <br>
+    You might receive a driver that you already own. In that case, your inventory will not increase, and the driver will still count as one in your collection
+    <h4> {{totalnum}}/150 </h4>
+</div>
+
+<div class="container text-center">
+  <div class="row row-cols-md-6 phonecenter justify-content-center">
+    {% for i in drivers %}
+    <div class="col" style='padding: 1rem; max-width: 13rem'>
+        <div class="card h-100 customcard" style="width: 12rem; padding: 1rem; bg-colour:white">
+            <img src= "{{i.2}}" class="card-img-top" style='height:15rem' alt="...">
+            <div class="card-body">
+                <h5 class="card-title">{{i.0}}</h5>
+                <p><strong>Number Of Wins:</strong> {{ i.1 }}</p>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+
+
+
+{% endblock %}

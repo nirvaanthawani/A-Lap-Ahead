@@ -1,0 +1,19 @@
+# Secrets and local data
+.env
+*.sqlite3
+*.db
+temporary.zip
+reminder.txt
+
+# Virtual environment
+Include/
+Lib/
+Scripts/
+pyvenv.cfg
+
+# Python
+__pycache__/
+*.pyc
+
+# Editors
+.vscode/

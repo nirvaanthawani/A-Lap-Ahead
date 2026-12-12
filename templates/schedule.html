@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Race Schedule - A Lap Ahead{% endblock %}
+
+{% block content %}
+<div class="container text-center">
+  <div class="row row-cols-md-4">
+    {% for race in races %}
+    <div class="col" style='padding: 1rem;'>
+        <div class="card h-100 customcard" style="width: 18rem; padding: 1rem;">
+            <img src="https://flagcdn.com/256x192/{{ race.circuit.country.alpha2_code|lower }}.png" class="card-img-top" alt="...">
+            <div class="card-body">
+                <h5 class="card-title">{{ race.round }} – {{ race.grand_prix.full_name }}</h5>
+                <p><strong>Date:</strong> {{ race.date }}</p>
+                <p><strong>Time:</strong> {{ race.time }} UTC</p>
+                <p><strong>Track:</strong> {{ race.circuit.full_name }} ({{ race.circuit.place_name }}, {{ race.circuit.country.name }})</p>
+                {% if race.has_data %}
+                    <span class="badge text-bg-success">Completed</span>
+                {% endif %}
+                {% if race.id in predicted%}
+                  <span class="badge text-bg-info">Predictions Made</span>
+                {%endif%}
+            </div>
+                {% if race.has_data %}
+                    <a href="{% url 'see_past_predictions' year=race.year.year round=race.round %}"> <button>View Results and Predictions</button></a>
+                {% else%}
+                  {%if race.id in predicted%}
+                    <a href="{% url 'see_predictions' race.year.year race.round %}"><button>View Predictions</button></a>
+                  {%else%}
+                    <a href="{% url 'make_prediction' race.year.year race.round %}"><button>Make Predictions</button></a>
+                  {%endif%}
+                {%endif%}
+        </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+
+{% endblock %}

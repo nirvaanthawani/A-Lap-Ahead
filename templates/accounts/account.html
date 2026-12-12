@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block title %}Account - A Lap Ahead{% endblock %}
+
+{% block content %}
+<div class='centrebox'>
+  <h1>Account Page</h1>
+  <h3> Username: {{request.user.username}} </h3>
+  <h3 class='email-responsive'> Email: {{request.user.email}} </h3>
+  <h3> Password: •••••••••• </h3>
+  <h3> Favourite Team: {{request.user.account.get_fav_team_display}} </h3> {% comment %} Gets the display name of the fetched data so McLaren not mclaren {% endcomment %}
+  <h3> Country: {{request.user.account.get_country_display}} </h3>
+
+  <form action="{% url 'logout' %}" method="post" style="display:inline;">
+    {% csrf_token %}
+    <button type="submit" style="padding: 10px 20px; font-size: 20px; border-radius: 8px;">Logout</button>
+  </form>
+</div>
+{% endblock %}

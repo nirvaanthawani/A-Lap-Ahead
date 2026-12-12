@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container text-left">
+  <div class="row g-3">
+    <div class="col-12 col-md-4">
+        <div class="container phonecenter">
+    <h2>Your Predictions for {{ race.grand_prix.full_name }} ({{ race.year.year }})</h2>
+    {% if data.before_qualifying == True %}
+          <label style='font-size: 0.73rem'> Predictions made before qualifying so all non-qualifying points are doubled </label>
+    {% endif %}
+    {% if data %}
+      <h3>Race Predictions</h3>
+      <ol>
+      {% for i in data.race_positions%}
+        {% with j=i.0.0 %}
+          {% with driver=j.first %}
+            <label style='padding-bottom: 0.05rem;'>
+              <span style="display: inline-block; width: 2rem;">{{ i.0.1 }}.</span>
+              <span style="display: inline-block; width: 14rem;">{{ driver.name }}</span>
+              {%if data.before_qualifying == True%}
+                <span>+{% widthratio i.1 1 2%} points</span> 
+                {% comment %} There's no way to multiply directly in django templates so I have to use the width ratio function which finds i.1 as a ratio of 1 multipled by 2 {% endcomment %}
+              {%else%}
+                <span>+{{ i.1 }} points</span> 
+              {%endif%}
+            </label>
+            <br>
+          {% endwith %}
+        {% endwith %}
+      {% endfor %}
+    </ol>
+
+      {% if data.before_qualifying %}
+        <h3>Qualifying Predictions</h3>
+        <ol>
+          {% for i in data.quali_positions %}
+            {% with driver=i.0.0.first %}
+            <label style='padding-bottom: 0.05rem;'>
+              <span style="display: inline-block; width: 2rem;">{{ i.0.1 }}.</span>
+              <span style="display: inline-block; width: 14rem;">{{ driver.name }}</span>
+              <span>+{{ i.1 }} points</span>
+            </label>
+            <br>
+          {% endwith %}
+          {% endfor %}
+        </ol>
+      {% endif %}
+      
+      {% if data.other.dotd.0 == None and data.other.fastestlap.0 == None and data.other.pitstop.0 == None %}
+      {%else%}
+      <h3>Other Predictions</h3>
+      {%endif%}  
+
+      {%if data.other.dotd.0 == None%}
+      {%else%}
+        <div class="phone-prediction" style="display: flex; justify-content: space-between; max-width: 22rem; margin-top: 0.5rem;">
+          <div class = 'phonecenter' style="min-width: 17.5rem; white-space: nowrap; overflow: hidden; font-size: 0.98rem">
+            Driver of the Day: 
+            {% if data.other.dotd %}
+              {{ data.other.dotd.0.name }}
+            {% else %}
+              N/A
+            {% endif %}
+          </div>
+          <div style="min-width: 5rem; text-align: right; white-space: nowrap;">
+            {%if data.before_qualifying == True%}
+              +{% widthratio data.other.dotd.1 1 2 %} points              
+            {%else%}
+              +{{ data.other.dotd.1 }} points
+            {%endif%}
+          </div>
+        </div>
+      {%endif%}
+
+      {%if data.other.fastestlap.0 == None%}
+      {%else%}
+        <div class="phone-prediction" style="display: flex; justify-content: space-between; max-width: 22rem; margin-top: 0.5rem;">
+        <div style="min-width: 17.45rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 0.98rem;">
+          Fastest Lap: 
+          {% if data.other.fastestlap %}
+            {{ data.other.fastestlap.0.name }}
+          {% else %}
+            N/A
+          {% endif %}
+        </div>
+        <div style="min-width: 5rem; text-align: right; white-space: nowrap;">
+          {%if data.other.fastestlap.0%}
+            {% if data.before_qualifying == True%}
+              +{% widthratio data.other.fastestlap.1 1 2 %} points
+            {%else%}
+              +{{ data.other.fastestlap.1 }} points
+            {%endif%}
+          {%endif%}
+        </div>
+      </div>
+      {%endif%}
+
+      {%if data.other.pitstop.0 == None%}
+      {%else%}
+      <div class="phone-prediction" style="display: flex; justify-content: space-between; max-width: 22rem; margin-top: 0.5rem;">
+        <div style="min-width: 17.5rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+          Pit Stop: 
+          {% if data.other.pitstop %}
+            {{ data.other.pitstop.0 }}
+          {% else %}
+            N/A
+          {% endif %}
+        </div>
+        <div style="min-width: 5rem; text-align: right; white-space: nowrap;">
+          {%if data.before_qualifying == True%}
+              +{% widthratio data.other.pitstop.1 1 2 %} points              
+            {%else%}
+              +{{ data.other.pitstop.1 }} points
+            {%endif%}
+        </div>
+      </div>
+      {%endif%}
+      <br>
+      <h5 style='text-align:right;'> Total Points Earned for Race: {{data.total_points}} </h5>
+
+    {% else %}
+      <p>No prediction submitted for this race.</p>
+    {% endif %}
+  </div>
+    </div>
+    <div class="col-12 col-md-4">
+      <h2>Qualifing Results </h2>
+      <ol>
+      {% for i in qualiresults %}
+            <label style="display: inline-block;">{{ i.1 }}. </label>
+            {{ i.0.name }} <br>
+      {% endfor %}
+    </ol>
+    </div>
+    <div class="col-12 col-md-4">
+      <h2>Race Results </h2>
+      <ol>
+      {% for i in results %}
+            <label style="display: inline-block;">{{ i.1 }}. </label>
+            {{ i.0.name }} <br>
+      {% endfor %}
+    </ol>
+    <h2> Other Results </h2>
+    <li> Driver Of the Day: {{otherresults.dotd.driver.name}} </li>
+    <li> Fastest Lap: {{otherresults.fastestlap.driver.name}} </li>
+    <li> Fastest Pitstop: {{otherresults.pitstop.pit_stop_time}}s -  {{otherresults.pitstop.driver.name}}</li>
+    
+    </div>
+  </div>
+</div>
+{% endblock %}

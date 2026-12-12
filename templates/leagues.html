@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{%load static%}
+
+{% block title %}Leagues - A Lap Ahead{% endblock %}
+
+{% block content %}
+  <h1>Leagues:</h1>
+  <div class="container text-center">
+    <div class="row">
+      <div class="col" style='text-align: left;'>
+        <h2> Public: </h2>
+        {% for i in public %}
+          <a href="{% url 'leaguesdetails' i.id %}"><button class= ' customcard leaguesdisplay' style='text-align: left;'>
+            <img src="{% static i.iconpath %}" alt="{{ i.name }} Logo" style='height: 80%; padding-right: 0.5rem'>
+            {{i.name}} 
+          </button> </a>
+        {%endfor%}
+      </div>
+      <div class="col" style='text-align: left;'>
+        <h2> Private: </h2>
+        {% if private%}
+          {% for i in private %}  
+            <a href="{% url 'leaguesdetails' i.id %}"><button class= ' customcard leaguesdisplay' style='text-align: left;'>
+              <img src="{% static 'images/locked.png' %}" alt="{{ i.name }} Logo" style='height: 80%; padding-right: 0.5rem'>
+              {{i.name}} 
+            </button></a>
+          {%endfor%}
+        {%else%}
+            You are not in any private leagues
+        {%endif%}
+      </div>
+      <div class="col">
+        <h3> Join League </h3>
+          <form method="POST" action="{% url 'joinleague' %}">
+          {% csrf_token %}
+            <input type="text" name="join_code" placeholder="Enter League Code" style="width:70%; padding: 0.5rem;">
+            <input type="password" name="join_password" placeholder="Enter League Password" style="width:70%; padding: 0.5rem;"> <br> <br>
+            {% if messages %}
+            {% for message in messages %}
+              <div class="alert alert-danger" role="alert">
+                {{ message }}
+              </div>
+            {% endfor %}
+            {% endif %}
+            <button type="submit" name="join_league" style="padding: 0.5rem;">Join League</button> <br> <br>
+          </form>
+        <h3> Create League </h3>
+          <form method="POST" action="{% url 'createleague' %}">
+          {% csrf_token %}
+            <input type="text" name="create_name" placeholder="Enter League Name" style="width:70%; padding: 0.5rem;">
+            <input type="password" name="create_password" placeholder="Enter League Password" style="width:70%; padding: 0.5rem;"> <br> <br>
+            <button type="submit" name="create_league" style="padding: 0.5rem;">Create League</button><br> <br>
+          </form> 
+      </div>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,170 @@
+{% extends 'base.html' %}
+{% block title %}{{ league.name }} League{% endblock %}
+{% block content %}
+
+<h1 style='text-align: center; padding-below:3px'> {{league.name}} </h1>
+<h6 style='text-align: center; padding-below:10px'> League Code: {{league.code}} &nbsp; League Password: {{league.password}}</h6>
+<div style="margin-bottom: 1rem;">
+  <label for="race-select"><strong>Select Race Week:</strong></label>
+  <select id="race-select" onchange="goToRace(this)">
+      <option value="" selected>{{races.0.grand_prix.short_name}}</option >
+      {% for i in races|slice:"1:" %}
+        <option value="{% url 'leaguehistory' league.id i.id %}">
+          {{ i.grand_prix.short_name }}
+        </option>
+      {% endfor %}
+  </select> &larr; To see past leaderboards and view members' predictions select a past race
+</div>
+
+
+
+
+{{ xvalues|json_script:"xvalues-data" }}
+{{ yvalues|json_script:"yvalues-data" }}
+{% comment %} This passes the data from the backend to the javascript as a JSON {% endcomment %}
+
+<script>
+function goToRace(select) {
+    const url = select.value;
+    if (url) {
+        window.location.href = url;
+    }
+}
+
+
+window.addEventListener('pageshow', function(event) {
+    const select = document.getElementById('race-select');
+    select.selectedIndex = 0;
+});
+{% comment %} Resets the dropdown to the latest race {% endcomment %}
+</script>
+
+<script
+{% comment %} Imports ChartJs {% endcomment %}
+src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.js">
+</script>
+
+<p class="d-inline-flex gap-1">
+  {% comment %} Collapsable section from bootstrap {% endcomment %}
+  <a data-bs-toggle="collapse" href="#collapseExample" role="button" aria-expanded="false" aria-controls="collapseExample">
+    <button>View Graph</button>
+  </a>
+<div class="collapse" id="collapseExample">
+  <div class="card card-body">
+    
+      <canvas id="myChart" style="width:60%;"></canvas>
+<script>
+const xValues = JSON.parse(document.getElementById("xvalues-data").textContent);
+const yValues = JSON.parse(document.getElementById("yvalues-data").textContent);
+
+{% comment %} Watched a YT tutorial on generating random colours {% endcomment %}
+function getUniqueRandomColor(existingColors) {
+  let color;
+  do {
+    color = "#" + Math.floor(Math.random() * 16777215).toString(16).padStart(6, '0');
+  } while (existingColors.has(color));
+  existingColors.add(color);
+  return color;
+}
+{% comment %} Ensures its unique as well {% endcomment %}
+const datasets = [];
+const usedColors = new Set();
+
+for (const [username, racePoints] of Object.entries(yValues)) {
+  const data = xValues.map(raceName => racePoints[raceName] ?? null);
+  //Create an array of points for all races by checking for each user the points earned
+
+  //Add a new dataset object into the dataset array with the below details
+  datasets.push({
+    label: username,
+    data: data,
+    borderColor: getUniqueRandomColor(usedColors),
+    fill: false,
+    spanGaps: false,
+    lineTension: 0
+  });
+}
+
+//creates the chart
+new Chart("myChart", {
+  type: "line",
+  data: {
+    labels: xValues,
+    datasets: datasets
+  },
+  options: {
+    legend: { display: true, position: 'bottom' },
+    title: {
+      display: true,
+      text: 'League Over Time'
+    },
+    scales: {
+      yAxes: [{
+        ticks: {
+          beginAtZero: true
+        },
+        scaleLabel: {
+          display: true,
+          labelString: 'Points'
+        }
+      }],
+      xAxes: [{
+        scaleLabel: {
+          display: true,
+          labelString: 'Race'
+        }
+      }]
+    }
+  }
+});
+</script>
+
+  </div>
+</div>
+
+
+<div class="container text-center">
+  <div class="row row-cols-1 row-cols-md-2">
+    <div class="col" style='text-align: left;'>
+        <h2> Leaderboard:</h2>
+        <div style='max-height: 400px; overflow-y: auto; overflow-x: hidden; margin-bottom: 1rem;'>
+        {% for i in leaderboard %}
+          <button class= ' customcard leaguesdetailsdisplay' style='text-align: left; width:100%'>
+            <div style='display: inline; margin: 0; width: 1rem'>{{forloop.counter}}.</div>
+            <div style='display: inline; margin: 0; width:90%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;'>{{i.1}}</div>
+            {{i.0}} pts
+          </button>
+        {%endfor%}
+        </div>
+      </div>
+    <div class="col">
+        <h2> Chat </h2>
+        <div id='chat' style="border: 4px solid grey; padding: 1rem; max-height: 400px; overflow-y: auto; margin-bottom: 1rem;">
+            {% for msg in messages %}
+                <p><strong>{{ msg.user.username }}</strong>: {{ msg.message }} <p>
+            {% empty %}
+                <p>No messages</p>
+            {% endfor %}
+        </div>
+        
+        <script>
+        const chatContainer = document.getElementById('chat');
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+        </script>
+
+        {% comment %} The above makes sure the chat shows the most recent chat first after reloading {% endcomment %}
+
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="message" placeholder="Type a message" style="width:70%; padding: 0.5rem;">
+            <button type="submit" style="padding: 0.5rem;">Send</button>
+        </form>     
+    </div>
+  </div>
+</div>
+<br>
+{% if admin == True%}
+<a href="{% url 'leagueadmin' league.id %}"><button style='margin: 0 auto; display: block'> Access League Admin Panel </button> </a>
+{%endif%}
+
+{% endblock %}

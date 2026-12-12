@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+
+{% block title %}Register - A Lap Ahead{% endblock %}
+
+{% block content %}
+<div class='centrebox'>
+<h2>Register</h2>
+<a href="{% url 'login' %}">Log In Instead?</a>
+
+
+{% comment %} Creates a form {% endcomment %}
+<form method="post">
+  {% csrf_token %} {% comment %}  Required in Djnago for authentication {% endcomment %}
+
+  {% if form.non_field_errors %} {% comment %}  Checks for errors that don't belong to just one field, in this case if the passwords match {% endcomment %}
+    <div style="color: red;">
+      {% for error in form.non_field_errors %}
+        <p>{{ error }}</p> {% comment %}  Displays all the errors {% endcomment %}
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% for field in form %} {% comment %}  Displays each field in the form {% endcomment %}
+    <div style="margin-bottom: 10px;">
+      {{ field.label_tag }}
+      {{ field }}
+      
+      {% if field.help_text %}
+      <small>{{ field.help_text|safe }}</small>
+      {% endif %}
+
+      {% if field.errors %} {% comment %} Checks for any errors {% endcomment %}
+        <div style="color: red;">
+          {% for error in field.errors %}
+            <p>{{ error }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  {% endfor %}
+
+  <button type="submit">Register</button>
+</form>
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Telemetry - A Lap Ahead{% endblock %}
+
+{% block content %}
+<h1>Telemetry Page</h1>
+<p><strong> Feel free to explore the two embedded sites to inform all your predictions. Motorsport Stats provides comprehensive data on races, teams, and drivers, while GP Tempo focuses more on race-specific visualisations and driver comparisons to help you analyse performance in detail. </strong></p>
+
+{% comment %} Embedds external telemetry sites {% endcomment %}
+<h4> Motorsport Stats: </h4>
+<iframe src="https://motorsportstats.com/series/fia-formula-one-world-championship/summary/2025"
+        width="90%" height="700" style="border:none; display:block; margin: 0 auto;">
+</iframe>
+
+<a style='display:block; margin: 0 auto; text-align: right; color:blue;' target="_blank" href='https://motorsportstats.com/series/fia-formula-one-world-championship/summary/2025'> View Webpage in external tab </a>
+
+<hr>
+<h4> GP Tempo: </h4>
+<iframe src="https://www.gp-tempo.com/app?year=2025"
+        width="90%" height="700" style="border:none; display:block; margin: 0 auto;">
+</iframe>
+
+<a style='display:block; margin: 0 auto; text-align: right; color:blue;' target="_blank"  href='https://www.gp-tempo.com/app?year=2025'> View Webpage in external tab </a>
+
+{% endblock %}

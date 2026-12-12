@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block title %}{{ league.name }} Admin Page{% endblock %}
+{% block content %}
+
+<h1 style='text-align:center'> {{league.name}} Admin Panel </h1>
+
+<div class="container text-center">
+  <div class="row">
+    <div class="col">
+      <h2>Edit Members</h2>
+      <br>
+         <div class="container text-center">
+         <div class="row">
+            <div class="container text-center">
+                <div class="row row-cols-3">
+                    {%for i in members%}
+                    <div class="col">
+                        <h5 class="username-responsive"> {{i.user.username}} </h5>
+                    </div>
+                    <div class="col">
+                        {%if i.user == request.user%}
+                        <span class="badge text-bg-info">(YOU)</span>
+                        {%else%}
+                        <a href = "{% url 'deleteuser' league.id i.user.id %}" ><span class="badge text-bg-danger">Delete</span></a>
+                        {%endif%}
+                    </div>
+                    <div class="col">
+                        {%if i.user == request.user%}
+                        <span class="badge text-bg-info">(YOU)</span>
+                        {%else%}
+                        <a href = "{% url 'transferadmin' league.id i.user.id %}" ><span class="badge text-bg-danger">Transfer Admin</span></a>
+                        {%endif%}
+                    </div>
+                    {%endfor%}
+                </div>
+            </div>
+        </div>
+        </div> 
+    </div>
+    <div class="col">
+      <h2> Edit League Details </h2>
+      <form method='POST' action="" name="change_name">
+        {% csrf_token %}
+        <input type="text" name="name" placeholder="Enter new league name" value="{{ league.name }}"><br>
+        <button type="submit" name="change_name" style="padding: 0.5rem 1rem; margin: 2%;">Update Name</button>
+    </form>
+    <br>
+    <form method="POST" action="">
+        {% csrf_token %}
+        <input type="text" name="password" placeholder="Enter new password" value="{{ league.password }}"><br>
+        <button type="submit" name="change_password" style="padding: 0.5rem 1rem; margin: 2%;">Update Password</button>
+    </form>
+    <br><br>
+    <a href="{% url 'deleteleague' league.id %}"><button style="padding: 0.5rem 1rem; background-color: black;">Delete League</button></a>
+
+    </form>
+    </div>
+  </div>
+</div>
+
+
+{% endblock %}
+
